@@ -1,0 +1,5 @@
+default_job = "day"
+
+[jobs.day]
+command = ["sh", "-c", "cargo test --color always --bin $d -- --nocapture"]
+need_stdout = true
