@@ -1,5 +1,14 @@
 default_job = "day"
 
 [jobs.day]
-command = ["sh", "-c", "cargo test --color always --bin $d -- --nocapture"]
+command = ["sh", "-c", "cargo test --color always --bin $d"]
 need_stdout = true
+
+# Shows dbg! and println! output of passing tests too.
+[jobs.output]
+command = ["sh", "-c", "CARGO_BUILD_WARNINGS=allow cargo test --color never --bin $d -- --nocapture"]
+need_stdout = true
+
+[keybindings]
+o = "job:output"
+d = "job:day"
