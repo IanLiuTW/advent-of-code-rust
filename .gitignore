@@ -22,6 +22,9 @@ data/inputs/*
 data/puzzles/*
 !data/puzzles/.keep
 
+# Current day, set by `make <day>`
+.day
+
 # Dhat
 dhat-heap.json
 
