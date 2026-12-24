@@ -3,10 +3,10 @@
 # `make 1` picks day 1 and watches its tests. The commands below then use that day in any terminal.
 # To use another day once, run `d=05 make <COMMAND>`.
 
-DAYS := 1 2 3 4 5 6 7 8 9 10 11 12
+DAYS := $(shell seq 1 25)
 d ?= $(shell cat .day 2>/dev/null)
 
-.PHONY: $(DAYS) create test solve submit1 submit2
+.PHONY: $(DAYS) create test solve solve1 solve2 submit1 submit2
 
 $(DAYS):
 	@printf '%02d\n' $@ > .day
@@ -17,7 +17,11 @@ create:
 test:
 	cargo test --bin $(d) -- --nocapture
 solve:
-	cargo solve $(d) -- --nocapture
+	cargo solve $(d)
+solve1:
+	cargo run --bin $(d) -- --part 1
+solve2:
+	cargo run --bin $(d) -- --part 2
 submit1:
 	cargo solve $(d) --submit 1
 	cargo download $(d)

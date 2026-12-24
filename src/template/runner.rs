@@ -10,6 +10,14 @@ use crate::template::ANSI_BOLD;
 use crate::template::{ANSI_ITALIC, ANSI_RESET, Day, aoc_cli};
 
 pub fn run_part<I: Copy, T: Display>(func: fn(I) -> Option<T>, input: I, day: Day, part: u8) {
+    let only_part: Option<u8> = pico_args::Arguments::from_env()
+        .opt_value_from_str("--part")
+        .expect("--part must be 1 or 2");
+
+    if only_part.is_some_and(|only| only != part) {
+        return;
+    }
+
     let part_str = format!("Part {part}");
 
     let (result, duration, samples) =
