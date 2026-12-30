@@ -10,6 +10,34 @@ Solutions for [Advent of Code](https://adventofcode.com/) in [Rust](https://www.
 
 ---
 
+## Setup
+
+| Pane     | What runs there                                                  |
+| -------- | ---------------------------------------------------------------- |
+| Left     | Editor with `src/bin/<DD>.rs` and `data/examples/<DD>.txt`       |
+| Right    | `claude`: teaches while you solve, reviews when you say it's done |
+| Terminal | `make <day>`, plus a free shell for the other commands           |
+
+1. `make 2` picks day 2 and watches its tests. If the day has no files yet, run `d=02 make create` first.
+2. Read `data/puzzles/<DD>.md`. Paste the example into `data/examples/<DD>.txt` and set the expected answer in the test.
+3. Solve part 1, then `make solve1` and `make submit1`. This also downloads part 2.
+4. Solve part 2, then `make solve2` and `make submit2`.
+5. Ask Claude for a review.
+
+| Command        | What it does                                  |
+| -------------- | --------------------------------------------- |
+| `make <day>`   | Pick the day and watch its tests              |
+| `make create`  | Create the day's files, download the puzzle   |
+| `make test`    | Run the tests once, with `dbg!` output        |
+| `make solve`   | Run both parts on the real input              |
+| `make solve1`  | Run part 1 only (`solve2` for part 2)         |
+| `make submit1` | Submit part 1, then download part 2           |
+| `make submit2` | Submit part 2                                 |
+
+In the test watcher, `o` shows the output of passing tests and `d` goes back. To use another day once: `d=05 make solve`.
+
+---
+
 ## Template setup
 
 This template supports all major OS (macOS, Linux, Windows).
